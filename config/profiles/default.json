@@ -1,0 +1,35 @@
+{
+  "name": "Default",
+  "description": "Default extraction profile. Removes bot messages only.",
+  "filters": {
+    "bot_filter": {
+      "enabled": true,
+      "keep_rp_bots": false
+    },
+    "ooc_filter": {
+      "enabled": false,
+      "action": "remove",
+      "patterns": []
+    },
+    "date_filter": {
+      "enabled": false
+    },
+    "user_filter": {
+      "enabled": false
+    },
+    "content_filter": {
+      "enabled": false,
+      "remove_commands": false
+    }
+  },
+  "export": {
+    "format": "json",
+    "target_model": "claude-opus-4.6",
+    "token_limit": 4000,
+    "chunk_strategy": "smart",
+    "count_tokens": true,
+    "add_headers": true,
+    "preserve_context": true,
+    "filename_template": "export_{server}_{channel}_{n}"
+  }
+}

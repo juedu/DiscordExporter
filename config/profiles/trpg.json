@@ -1,0 +1,48 @@
+{
+  "name": "TRPG RP Extraction",
+  "description": "VTT 봇 RP 메시지를 보존하고, 시스템 메시지(주사위/피해/상태)를 라인 단위로 제거. OOC 잡담 필터링. AI 프롬프트 최적화 출력.",
+  "filters": {
+    "bot_filter": {
+      "enabled": false,
+      "keep_rp_bots": true
+    },
+    "ooc_filter": {
+      "enabled": true,
+      "action": "remove",
+      "patterns": [
+        "^\\(\\(.*\\)\\)$",
+        "^//\\s",
+        "^\\[OOC\\]",
+        "^OOC:\\s",
+        "^\\[잡담\\]"
+      ]
+    },
+    "date_filter": {
+      "enabled": false
+    },
+    "user_filter": {
+      "enabled": false
+    },
+    "trpg_filter": {
+      "enabled": true,
+      "line_level": true,
+      "remove_empty_messages": true,
+      "system_patterns": [],
+      "rp_protection_patterns": []
+    },
+    "content_filter": {
+      "enabled": true,
+      "remove_commands": true
+    }
+  },
+  "export": {
+    "format": "ai_prompt",
+    "target_model": "claude-opus-4.6",
+    "token_limit": 4000,
+    "chunk_strategy": "smart",
+    "count_tokens": true,
+    "add_headers": true,
+    "preserve_context": true,
+    "filename_template": "rp_{server}_{channel}_{n}"
+  }
+}
